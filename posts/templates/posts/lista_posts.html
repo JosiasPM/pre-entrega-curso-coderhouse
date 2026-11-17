@@ -1,14 +1,23 @@
+
 {% extends 'posts/base.html' %}
+
+{% block title %}Publicaciones - Mi blog{% endblock %}
 
 {% block content %}
     <h1>Publicaciones</h1>
-    <a href="{% url 'crear_post' %}">Crear publicación</a>
+
+    <a class="crud-button crud-button--create" href="{% url 'crear_post' %}">
+        Crear publicación
+    </a>
 
     {% for post in posts %}
-        <article>
+        <article class="post-card">
             <h2>
-                <a href="{% url 'detalle_post' post_id=post.id %}">{{ post.titulo }}</a>
+                <a href="{% url 'detalle_post' post_id=post.id %}">
+                    {{ post.titulo }}
+                </a>
             </h2>
+
             <p>{{ post.contenido }}</p>
         </article>
     {% endfor %}

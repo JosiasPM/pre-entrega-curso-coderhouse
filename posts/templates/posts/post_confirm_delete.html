@@ -1,14 +1,26 @@
 {% extends 'posts/base.html' %}
 
+{% block title %}Eliminar publicación - Mi blog{% endblock %}
+
 {% block content %}
     <h1>Eliminar publicación</h1>
 
-    <p>¿Estás seguro de que querés eliminar "{{ post.titulo }}"?</p>
+    <p class="delete-warning">
+        ¿Estás seguro de que querés eliminar "{{ post.titulo }}"?
+    </p>
 
     <form method="POST">
         {% csrf_token %}
-        <button type="submit">Confirmar eliminación</button>
-    </form>
 
-    <a href="{% url 'detalle_post' post_id=post.id %}">Cancelar</a>
+        <div class="crud-actions">
+            <button class="crud-button crud-button--delete" type="submit">
+                Confirmar eliminación
+            </button>
+
+            <a class="crud-button crud-button--back" href="{% url 'detalle_post' post_id=post.id %}">
+                Cancelar
+            </a>
+            
+        </div>
+    </form>
 {% endblock %}

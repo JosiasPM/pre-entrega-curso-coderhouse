@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 body {
@@ -42,7 +43,6 @@ nav a:nth-child(2):hover {
 
 nav a:nth-child(3):hover {
     color: #40bcf4;
-
 }
 
 main {
@@ -61,4 +61,154 @@ h1, h2 {
 p {
     line-height: 1.7;
     color: #202830;
+}
+
+/* Estilos para las páginas del CRUD */
+
+.crud-button {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #2c3440;
+    border-radius: 4px;
+    background-color: #ddeeff;
+    color: #202830;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.crud-button:hover {
+    background-color: #ddeeff;
+    color: #202830;
+}
+
+.crud-button--create:hover,
+.crud-button--edit:hover {
+    color: #ff8000;
+}
+
+.crud-button--save:hover {
+    color: #ff8000;
+}
+
+.crud-button--back:hover {
+    color: #40bcf4;
+}
+
+.crud-button--delete:hover {
+    color: #ff8000;
+}
+
+.crud-form {
+    margin-top: 25px;
+}
+
+.crud-form p {
+    margin-bottom: 20px;
+}
+
+.crud-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #14181c;
+}
+
+.crud-form input:not([type="checkbox"]),
+.crud-form textarea,
+.crud-form select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #2c3440;
+    border-radius: 4px;
+    background-color: #202830;
+    color: #ddeeff;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.crud-form input[type="file"] {
+    padding: 9px;
+}
+
+.crud-form input:focus,
+.crud-form textarea:focus,
+.crud-form select:focus {
+    outline: 2px solid #40bcf4;
+    outline-offset: 1px;
+}
+
+.crud-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.crud-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.post-card {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #2c3440;
+    border-radius: 4px;
+    background-color: #202830;
+}
+
+.post-card h1,
+.post-card h2 {
+    color: #ddeeff;
+}
+
+.post-card p {
+    color: #ddeeff;
+}
+
+.post-card a {
+    color: #40bcf4;
+    text-decoration: none;
+}
+
+.post-card a:hover {
+    color: #ff8000;
+}
+
+/* Estilos específicos de los botones dentro del detalle */
+
+.post-card .crud-button {
+    background-color: #ddeeff;
+    color: #202830;
+}
+
+.post-card .crud-button--edit:hover {
+    color: #ff8000;
+}
+
+.post-card .crud-button--delete:hover {
+    color: #00e054;
+}
+
+.post-card .crud-button--back:hover {
+    color: #40bcf4;
+}
+
+.post-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.delete-warning {
+    padding: 15px;
+    background-color: #202830;
+    color: #ddeeff;
 }

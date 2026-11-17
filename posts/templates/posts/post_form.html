@@ -1,14 +1,23 @@
 {% extends 'posts/base.html' %}
 
+{% block title %}Formulario de publicación - Mi blog{% endblock %}
+
 {% block content %}
     <h1>Formulario de publicación</h1>
 
-    <form method="POST" enctype="multipart/form-data">
+    <form class="crud-form" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
 
-        <button type="submit">Guardar</button>
-    </form>
+        <div class="crud-actions">
+            <button class="crud-button crud-button--save" type="submit">
+                Guardar
+            </button>
 
-    <a href="{% url 'lista_posts' %}">Volver a publicaciones</a>
+            <a class="crud-button crud-button--back" href="{% url 'lista_posts' %}">
+                Volver a publicaciones
+            </a>
+            
+        </div>
+    </form>
 {% endblock %}
