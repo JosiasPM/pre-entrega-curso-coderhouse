@@ -2,10 +2,13 @@
 
 {% block content %}
     <h1>Publicaciones</h1>
+    <a href="{% url 'crear_post' %}">Crear publicación</a>
 
     {% for post in posts %}
         <article>
-            <h2>{{ post.titulo }}</h2>
+            <h2>
+                <a href="{% url 'detalle_post' post_id=post.id %}">{{ post.titulo }}</a>
+            </h2>
             <p>{{ post.contenido }}</p>
         </article>
     {% endfor %}

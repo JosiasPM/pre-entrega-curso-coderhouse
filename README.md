@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Blog creado con Django como parte de la Preentrega 9 del curso de Python. Incluye el proyecto `blog_project` y la aplicación `posts`, con templates HTML, herencia de plantillas, archivos estáticos (CSS), modelos y panel de administración.
+Blog creado con Django como parte de la Preentrega 10 del curso de Python. Incluye el proyecto `blog_project` y la aplicación `posts`, con templates HTML, herencia de plantillas, archivos estáticos (CSS), modelos, panel de administración y operaciones CRUD para publicaciones.
 
 **Requisito:** Python 3.12 o posterior, compatible con Django 6.1.2.
 
@@ -58,7 +58,7 @@ Desde el panel se pueden crear, editar y administrar publicaciones.
 
 Se creó un superusuario para acceder al panel de administración y se cargaron 3 publicaciones de prueba con diferentes estados: borrador, publicado y archivado.
 
-La base de datos SQLite (db.sqlite3) se mantiene de forma local y no se incluye en el repositorio. La base de datos puede recrearse ejecutando las migraciones del proyecto.
+La base de datos SQLite (`db.sqlite3`) se mantiene de forma local y no se incluye en el repositorio. La base de datos puede recrearse ejecutando las migraciones del proyecto.
 
 ## Ejecución
 
@@ -83,11 +83,47 @@ La aplicación principal creada es `posts`.
 
 La página Posts muestra las publicaciones cuyo estado es Publicado, ordenadas desde la más reciente.
 
+## Operaciones CRUD
+
+La aplicación permite realizar las siguientes operaciones sobre las publicaciones:
+
+- **Crear:** permite registrar una nueva publicación.
+- **Leer:** permite consultar el listado y el detalle de cada publicación.
+- **Actualizar:** permite modificar los datos de una publicación existente.
+- **Eliminar:** permite eliminar una publicación mediante una pantalla de confirmación.
+
+## Gestión de imágenes
+
+Las publicaciones permiten adjuntar imágenes al crearlas o editarlas.
+
+Las imágenes se almacenan en la carpeta `media/posts/`. La configuración de archivos multimedia utiliza `MEDIA_URL` y `MEDIA_ROOT`.
+
+Para mostrar las imágenes durante el desarrollo, Django utiliza la configuración correspondiente en `blog_project/urls.py`.
+
+El campo de imagen es opcional. Si una publicación no tiene una imagen adjunta, el detalle se muestra igualmente.
+
+Para probar esta funcionalidad:
+
+1. Iniciar el servidor con `python manage.py runserver`.
+2. Acceder a la sección Posts.
+3. Seleccionar Crear publicación.
+4. Completar los campos y seleccionar una imagen.
+5. Guardar la publicación y comprobar que la imagen se visualiza en su página de detalle.
+
+## Dependencias
+
+El proyecto utiliza Django y Pillow.
+
+Pillow es la dependencia necesaria para gestionar los archivos de imagen. Todas las dependencias se encuentran especificadas en `requirements.txt`.
+
 ## Estructura de la app posts
 
 - `posts/models.py`: modelo Post.
+- `posts/forms.py`: formulario para crear y editar publicaciones.
 - `posts/admin.py`: configuración del panel de administración.
 - `posts/views.py`: vistas de la aplicación.
 - `posts/urls.py`: rutas de la aplicación.
-- `posts/templates/posts/`: templates HTML (`base.html`, `inicio.html`, `acerca.html`, `lista_posts.html`).
+- `posts/migrations/`: migraciones de la base de datos.
+- `posts/templates/posts/`: templates HTML (`base.html`, `inicio.html`, `acerca.html`, `lista_posts.html`, `detalle_post.html`, `post_form.html`, `post_confirm_delete.html`).
 - `posts/static/posts/css/`: archivo de estilos (`estilos.css`).
+- `media/posts/`: imágenes subidas a las publicaciones.
