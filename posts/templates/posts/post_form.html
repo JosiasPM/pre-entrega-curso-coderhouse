@@ -1,9 +1,9 @@
 {% extends 'posts/base.html' %}
 
-{% block title %}Formulario de publicación - Mi blog{% endblock %}
+{% block title %}{% if post %}Editar publicación{% else %}Nueva publicación{% endif %} - Mi blog{% endblock %}
 
 {% block content %}
-    <h1>Formulario de publicación</h1>
+    <h1>{% if post %}Editar publicación{% else %}Nueva publicación{% endif %}</h1>
 
     <form class="crud-form" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
@@ -17,7 +17,7 @@
             <a class="crud-button crud-button--back" href="{% url 'lista_posts' %}">
                 Volver a publicaciones
             </a>
-            
+
         </div>
     </form>
 {% endblock %}

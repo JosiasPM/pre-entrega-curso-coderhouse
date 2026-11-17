@@ -212,3 +212,14 @@ p {
     background-color: #202830;
     color: #ddeeff;
 }
+
+.post-thumbnail {
+    display: block;
+    max-width: 240px;
+    max-height: 160px;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    margin: 15px 0;
+    border-radius: 4px;
+}

@@ -13,7 +13,7 @@ def acerca(request):
 
 # Muestra la lista de publicaciones.
 def lista_posts(request):
-    posts = Post.objects.filter(estado="publicado").order_by("-fecha_creacion")
+    posts = Post.objects.all().order_by("-fecha_creacion")
     return render(request, 'posts/lista_posts.html', {'posts': posts})
 
 # Muestra el detalle de una publicación.
@@ -52,6 +52,16 @@ def eliminar_post(request, post_id):
     post = get_object_or_404(Post, id=post_id)
 
     if request.method == 'POST':
+        if post.imagen:
+            imagen = post.imagen
+
+            imagen_en_uso = Post.objects.exclude(
+                id=post.id
+            ).filter(imagen=imagen.name).exists()
+
+            if not imagen_en_uso:
+                imagen.delete(save=False)
+
         post.delete()
         return redirect('lista_posts')
 
