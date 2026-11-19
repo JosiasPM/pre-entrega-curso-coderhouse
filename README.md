@@ -49,6 +49,12 @@ Copiar `.env.example` a `.env` y completar los valores correspondientes.
 
 El archivo `.env` contiene la configuración local del proyecto y no debe subirse al repositorio.
 
+## Compatibilidad de Python y Django
+
+El proyecto utiliza Django 6.1.2 y requiere Python 3.12 o posterior.
+
+Si se utiliza una versión anterior de Python, se debe utilizar una versión de Django compatible con esa versión de Python. Para ello, actualizar el pin de Django en `requirements.txt` y volver a instalar las dependencias.
+
 ## Base de datos
 
 Aplicar las migraciones:
