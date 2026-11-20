@@ -1,0 +1,15 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+    <h1>Iniciar sesión</h1>
+
+    <form method="post" class="crud-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="crud-button crud-button--save">Ingresar</button>
+    </form>
+
+    <p>¿No tenés cuenta? <a href="{% url 'registro' %}">Registrate aquí</a></p>
+{% endblock %}

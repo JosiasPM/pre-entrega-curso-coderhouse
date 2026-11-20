@@ -1,4 +1,3 @@
-
 {% extends 'posts/base.html' %}
 
 {% block title %}{{ post.titulo }} - Mi blog{% endblock %}
@@ -8,7 +7,7 @@
         <h1>{{ post.titulo }}</h1>
 
         <div>{{ post.contenido|linebreaks }}</div>
-        <p><strong>Autor:</strong> {{ post.autor }}</p>
+        <p><strong>Autor:</strong> {{ post.autor.username }}</p>
         <p><strong>Estado:</strong> {{ post.get_estado_display }}</p>
 
         {% if post.imagen %}
@@ -16,13 +15,15 @@
         {% endif %}
 
         <div class="crud-actions">
-            <a class="crud-button crud-button--edit" href="{% url 'editar_post' post_id=post.id %}">
-                Editar publicación
-            </a>
+            {% if user == post.autor %}
+                <a class="crud-button crud-button--edit" href="{% url 'editar_post' post_id=post.id %}">
+                    Editar publicación
+                </a>
 
-            <a class="crud-button crud-button--delete" href="{% url 'eliminar_post' post_id=post.id %}">
-                Eliminar publicación
-            </a>
+                <a class="crud-button crud-button--delete" href="{% url 'eliminar_post' post_id=post.id %}">
+                    Eliminar publicación
+                </a>
+            {% endif %}
 
             <a class="crud-button crud-button--back" href="{% url 'lista_posts' %}">
                 Volver a publicaciones

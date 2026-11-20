@@ -5,9 +5,11 @@
 {% block content %}
     <h1>Publicaciones</h1>
 
-    <a class="crud-button crud-button--create" href="{% url 'crear_post' %}">
-        Crear publicación
-    </a>
+    {% if user.is_authenticated %}
+        <a class="crud-button crud-button--create" href="{% url 'crear_post' %}">
+            Crear publicación
+        </a>
+    {% endif %}
 
     {% for post in posts %}
         <article class="post-card">
@@ -26,6 +28,7 @@
 
             <p>{{ post.contenido|truncatewords:30 }}</p>
             <p>Estado: {{ post.get_estado_display }}</p>
+            <p>Autor: {{ post.autor.username }}</p>
         </article>
     {% empty %}
         <p>Todavía no hay publicaciones.</p>

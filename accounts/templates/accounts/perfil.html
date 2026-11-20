@@ -1,0 +1,36 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Mi perfil{% endblock %}
+
+{% block content %}
+    <h1>Mi perfil</h1>
+
+    <article class="post-card">
+        <p><strong>Usuario:</strong> {{ perfil.user.username }}</p>
+        {% if perfil.user.first_name or perfil.user.last_name %}
+            <p><strong>Nombre:</strong> {{ perfil.user.first_name }} {{ perfil.user.last_name }}</p>
+        {% endif %}
+        <p><strong>Email:</strong> {{ perfil.user.email }}</p>
+        {% if perfil.biografia %}
+            <p><strong>Biografía:</strong> {{ perfil.biografia }}</p>
+        {% else %}
+            <p><strong>Biografía:</strong> El usuario todavía no agregó una biografía.</p>
+        {% endif %}
+
+        {% if perfil.avatar %}
+            <img src="{{ perfil.avatar.url }}" alt="Avatar del usuario" width="150">
+        {% endif %}
+
+        {% if perfil.link_web %}
+            <p><a href="{{ perfil.link_web }}" target="_blank">Mi sitio web</a></p>
+        {% endif %}
+
+        <a class="crud-button crud-button--edit" href="{% url 'editar_perfil' %}">
+            Editar perfil
+        </a>
+        
+        <a class="crud-button crud-button--save" href="{% url 'password_change' %}">
+            Cambiar contraseña
+        </a>
+    </article>
+{% endblock %}
