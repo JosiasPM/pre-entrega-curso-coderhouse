@@ -2,9 +2,28 @@
 
 ## Descripción
 
-Blog creado con Django como parte de la Preentrega 11 del curso de Python. Incluye el proyecto `blog_project` y las aplicaciones `posts` y `accounts`, con templates HTML, herencia de plantillas, archivos estáticos (CSS), modelos, panel de administración, operaciones CRUD para publicaciones y sistema de autenticación de usuarios.
+Blog creado con Django como parte de la entrega final del curso de Python. Incluye el proyecto `blog_project` y las aplicaciones `posts` y `accounts`, con templates HTML, herencia de plantillas, archivos estáticos (CSS), modelos, panel de administración, operaciones CRUD para publicaciones y sistema de autenticación de usuarios.
 
 **Requisito:** Python 3.12 o posterior, compatible con Django 6.1.2.
+
+## Tecnologías utilizadas
+
+- Python 3.12 o superior
+- Django 6.1.2
+- SQLite
+- Pillow (manejo de imágenes)
+- python-dotenv (variables de entorno)
+- HTML y CSS
+
+## Funcionalidades principales
+
+- Listado y detalle de publicaciones (públicos).
+- Crear, editar y eliminar publicaciones desde la web (solo usuarios autenticados, y solo el autor puede editar o eliminar las suyas).
+- Imagen opcional en cada publicación.
+- Registro, inicio y cierre de sesión.
+- Perfil de usuario editable, con avatar, biografía y enlace web.
+- Cambio de contraseña.
+- Panel de administración de Django.
 
 ## Instalación
 
@@ -50,38 +69,23 @@ El archivo `.env` contiene la configuración local del proyecto y no debe subirs
 
 El archivo `.env` es obligatorio para ejecutar el proyecto, ya que contiene la variable `SECRET_KEY`. Si no existe o no contiene una clave, Django detendrá la inicialización del proyecto con un error. Esto también afecta a los comandos de administración, incluidas las pruebas automatizadas.
 
-
-## Compatibilidad de Python y Django
-
-El proyecto utiliza Django 6.1.2 y requiere Python 3.12 o posterior.
-
-Si se utiliza una versión anterior de Python, se debe utilizar una versión de Django compatible con esa versión de Python. Para ello, actualizar el pin de Django en `requirements.txt` y volver a instalar las dependencias.
+Para realizar pruebas locales, se puede dejar el valor de ejemplo de `SECRET_KEY` incluido en `.env.example`.
 
 ## Base de datos
 
-Aplicar las migraciones:
-
-`python manage.py makemigrations`
+Las migraciones ya están incluidas en el repositorio. Para crear la base de datos:
 
 `python manage.py migrate`
 
 ## Panel de administración
 
-Crear un superusuario:
+Para acceder al panel administrativo, primero creá un superusuario:
 
 `python manage.py createsuperuser`
 
-Iniciar el servidor:
-
-`python manage.py runserver`
-
-Acceder al panel de administración:
+Luego ingresá desde el navegador a:
 
 http://127.0.0.1:8000/admin/
-
-Desde el panel se pueden crear, editar y administrar publicaciones y perfiles de usuarios.
-
-La base de datos SQLite (`db.sqlite3`) se mantiene de forma local y no se incluye en el repositorio. La base de datos puede recrearse ejecutando las migraciones del proyecto.
 
 ## Ejecución
 
@@ -92,6 +96,14 @@ Iniciar el servidor con:
 Abrir en el navegador:
 
 http://127.0.0.1:8000/
+
+## Cómo probar el proyecto desde cero
+
+1. Registrá un usuario en `/accounts/registro/` e iniciá sesión.
+2. Creá una publicación en `/posts/crear/` (con y sin imagen).
+3. Editala y eliminala desde el detalle.
+4. Cerrá sesión y verificá que `/posts/crear/` te redirige al login.
+5. Opcional: creá un superusuario para entrar a `/admin/`.
 
 ## Aplicaciones
 
@@ -108,6 +120,20 @@ El proyecto contiene dos aplicaciones:
 - Administración: http://127.0.0.1:8000/admin/
 
 La página Posts muestra todas las publicaciones, independientemente de su estado (Borrador, Publicado o Archivado), ordenadas desde la más reciente.
+
+## Capturas de pantalla
+
+### Inicio de sesión
+
+![Login](docs/login.png)
+
+### Registro de usuarios
+
+![Registro](docs/registro.png)
+
+### Perfil de usuario
+
+![Perfil](docs/perfil.png)
 
 ## Operaciones CRUD
 
@@ -177,7 +203,7 @@ Las operaciones de creación, edición y eliminación de publicaciones requieren
 
 El autor de cada publicación se asigna automáticamente al usuario que la crea. Cada usuario puede editar o eliminar únicamente sus propias publicaciones.
 
-No se puede eliminar un usuario que tenga publicaciones asociadas (`on_delete=PROTECT`). Primero deben eliminarse o reasignarse sus publicaciones.
+Al eliminar un usuario, sus publicaciones asociadas también se eliminan (`on_delete=CASCADE`).
 
 Las vistas correspondientes utilizan el decorador `@login_required` para exigir autenticación y verifican que el usuario sea el autor de la publicación para permitir su edición o eliminación.
 
@@ -247,11 +273,10 @@ Los campos de imagen son opcionales. Si una publicación o un perfil no tiene un
 
 Para probar esta funcionalidad:
 
-1. Iniciar el servidor con `python manage.py runserver`.
-2. Acceder a la sección Posts o al perfil del usuario.
-3. Seleccionar la opción correspondiente para crear o editar.
-4. Seleccionar una imagen.
-5. Guardar los cambios y comprobar que la imagen se visualiza correctamente.
+1. Con el servidor en ejecución, acceder a la sección Posts o al perfil del usuario.
+2. Seleccionar la opción correspondiente para crear o editar.
+3. Seleccionar una imagen.
+4. Guardar los cambios y comprobar que la imagen se visualiza correctamente.
 
 ## Dependencias
 
@@ -292,3 +317,11 @@ Todas las dependencias se encuentran especificadas en `requirements.txt`.
 - `blog_project/urls.py`: rutas principales.
 - `requirements.txt`: dependencias del proyecto.
 - `.env.example`: ejemplo de configuración de variables de entorno.
+
+## Autor
+
+Josias Peralta
+
+GitHub: https://github.com/JosiasPM
+
+Proyecto desarrollado como entrega final del curso de Python.
